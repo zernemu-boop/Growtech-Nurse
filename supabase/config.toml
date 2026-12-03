@@ -1,0 +1,30 @@
+# Supabase CLI project config for Growtech Nurseries.
+# Run from the repo root: supabase link --project-ref <ref>
+#                          supabase db push
+#                          supabase functions deploy admin-users
+project_id = "growtech-nurseries"
+
+[api]
+enabled = true
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 15
+
+[auth]
+enabled = true
+# Public self-service sign-up is OFF: only the admin-users function creates
+# accounts (it uses the service-role key).
+enable_signup = false
+
+[auth.email]
+enable_signup = false
+enable_confirmations = false
+
+[functions.admin-users]
+# The gateway still verifies the JWT; the function additionally checks the
+# caller's profile role before touching the admin API.
+verify_jwt = true

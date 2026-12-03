@@ -1,0 +1,44 @@
+# secrets / local config
+.env
+.env.*
+!.env.example
+
+# NOTE: js/config.js is committed on purpose. It only ever holds the PUBLIC
+# anon key; the service_role key lives only in the Supabase function env.
+# Re-run `node scripts/build-config.mjs` after changing .env.
+
+# legacy artefacts (removed in the migration; kept out if they ever reappear)
+app.db
+*.db
+*.sqlite
+*.sqlite3
+__pycache__/
+*.pyc
+cookie*.txt
+cookies*.txt
+server.js.bak
+
+# Supabase CLI scratch (link state, cached version)
+supabase/.temp/
+supabase/.branches/
+
+# tooling
+node_modules/
+.vercel
+.DS_Store
+Thumbs.db
+*.log
+
+# one-time migration artefacts
+legacy-records-backup.csv
+
+# local tool caches (playwright browsers, fontconfig, etc.)
+.cache/
+
+# OS/tooling noise
+.local/
+.sudo_as_admin_successful
+
+# tool caches that were accidentally committed once
+.npm/
+.supabase/

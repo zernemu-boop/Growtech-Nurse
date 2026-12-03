@@ -1,0 +1,6 @@
+# The demo pages are for local demos and reviews only. They ship a fake data
+# layer and inline scripts (which the CSP above would block anyway), so they are
+# never uploaded.
+demo.html
+demo-admin.html
+demo-src/

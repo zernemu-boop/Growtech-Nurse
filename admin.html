@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Growtech Nurseries admin dashboard — users, summary and audit trail.">
+  <meta name="theme-color" content="#154924">
+  <meta name="color-scheme" content="light dark">
+  <title>Growtech Nurseries — Admin</title>
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23154924'/%3E%3Cpath d='M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z' transform='translate(2.4 2.4) scale(.8)' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to dashboard</a>
+
+  <div class="config-banner" data-config-banner hidden role="status">
+    <span aria-hidden="true">⚠</span>
+    <span>
+      Supabase is not configured yet. Copy <code>.env.example</code> to <code>.env</code>,
+      add your project URL and anon key, then run <code>node scripts/build-config.mjs</code>.
+    </span>
+  </div>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Growtech Nurseries home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </span>
+        <span class="brand-name">
+          Admin
+          <span class="brand-sub">Growtech Nurseries</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <a class="btn btn-icon no-print" href="index.html" aria-label="Back to records" title="Back to records">
+          <span class="icon" aria-hidden="true" data-icon="tray"></span>
+          <span class="btn-label">Records</span>
+        </a>
+        <button type="button" class="btn btn-icon" data-theme-toggle
+                aria-label="Switch theme" title="Switch theme" aria-pressed="false">
+          <span class="icon" aria-hidden="true" data-icon="moon"></span>
+        </button>
+
+        <div class="user-chip">
+          <span class="user-name" data-user-name></span>
+          <span class="role-badge" data-user-role></span>
+          <button type="button" class="btn btn-icon" data-signout aria-label="Sign out" title="Sign out">
+            <span class="icon" aria-hidden="true" data-icon="logout"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <section class="auth-gate" data-auth-gate hidden>
+      <div class="auth-card">
+        <div class="auth-head">
+          <span class="auth-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+            </svg>
+          </span>
+          <h1 class="auth-title">Admin sign in</h1>
+          <p class="auth-subtitle">Use your Growtech username and password</p>
+        </div>
+
+        <form data-signin-form novalidate>
+          <p class="form-error" data-signin-error role="alert" hidden></p>
+
+          <label class="field">
+            <span class="field-label">Username</span>
+            <input type="text" name="username" autocomplete="username"
+                   autocapitalize="none" spellcheck="false" required>
+          </label>
+
+          <label class="field">
+            <span class="field-label">Password</span>
+            <input type="password" name="password" autocomplete="current-password" required>
+          </label>
+
+          <button type="submit" class="btn btn-primary btn-block">Sign in</button>
+        </form>
+
+        <p class="gate-message" data-gate-message hidden></p>
+      </div>
+    </section>
+
+    <div data-app-shell hidden>
+      <h1 class="sr-only">Admin dashboard</h1>
+
+      <section class="stat-grid" aria-label="Summary" data-stats style="margin-top: var(--space-4)">
+        <!-- filled by js/admin.js -->
+      </section>
+
+      <div class="admin-grid" style="margin-top: var(--space-4)">
+        <section class="card" aria-labelledby="usersHeading">
+          <div class="card-header">
+            <h2 class="card-title" id="usersHeading">
+              <span class="icon" aria-hidden="true" data-icon="users"></span>
+              Users
+            </h2>
+            <span class="text-xs muted" data-users-count aria-live="polite"></span>
+          </div>
+
+          <form id="createUserForm" novalidate>
+            <div class="field">
+              <label class="field-label" for="newUsername">Username</label>
+              <input id="newUsername" name="username" type="text" autocomplete="off"
+                     autocapitalize="none" spellcheck="false" placeholder="e.g. jane.k"
+                     required aria-describedby="newUsername-error">
+              <span class="field-error" id="newUsername-error" hidden></span>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="newPassword">Temporary password</label>
+              <input id="newPassword" name="password" type="password" autocomplete="new-password"
+                     required aria-describedby="newPassword-hint newPassword-error">
+              <span class="field-hint" id="newPassword-hint">
+                At least 12 characters with a letter and a number. Share it privately; they can be reset later.
+              </span>
+              <span class="field-error" id="newPassword-error" hidden></span>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="newRole">Role</label>
+              <select id="newRole" name="role">
+                <option value="staff">Staff — view and add records</option>
+                <option value="admin">Admin — also edit, delete and manage users</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" id="createUserSubmit">
+              Create user
+            </button>
+          </form>
+
+          <hr class="divider">
+
+          <ul class="user-list" data-users-list aria-live="polite"></ul>
+          <div data-users-state></div>
+        </section>
+
+        <section class="card" aria-labelledby="auditHeading">
+          <div class="card-header">
+            <h2 class="card-title" id="auditHeading">
+              <span class="icon" aria-hidden="true" data-icon="history"></span>
+              Audit trail
+            </h2>
+            <span class="text-xs muted" data-audit-count aria-live="polite"></span>
+          </div>
+          <p class="text-xs muted">
+            Every insert, update and delete is written by a database trigger — this is real history,
+            not just the latest row.
+          </p>
+          <ul class="audit-list" data-audit-list aria-live="polite"></ul>
+          <div data-audit-state></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- ------------------------------------------------------ reset password -->
+  <dialog class="dialog" id="passwordDialog" aria-labelledby="passwordDialogTitle">
+    <form class="dialog-form" id="passwordForm" novalidate>
+      <header class="dialog-header">
+        <div>
+          <h2 class="dialog-title" id="passwordDialogTitle">Reset password</h2>
+          <p class="dialog-subtitle" data-password-target></p>
+        </div>
+        <button type="button" class="btn btn-icon" data-close-dialog aria-label="Close">
+          <span class="icon" aria-hidden="true" data-icon="close"></span>
+        </button>
+      </header>
+
+      <div class="dialog-body">
+        <input type="hidden" id="passwordUserId">
+
+        <div class="field">
+          <label class="field-label" for="passwordNew">New password</label>
+          <input id="passwordNew" name="passwordNew" type="password" autocomplete="new-password"
+                 required aria-describedby="passwordNew-hint passwordNew-error">
+          <span class="field-hint" id="passwordNew-hint">At least 12 characters with a letter and a number.</span>
+          <span class="field-error" id="passwordNew-error" hidden></span>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="passwordConfirm">Confirm password</label>
+          <input id="passwordConfirm" name="passwordConfirm" type="password" autocomplete="new-password"
+                 required aria-describedby="passwordConfirm-error">
+          <span class="field-error" id="passwordConfirm-error" hidden></span>
+        </div>
+      </div>
+
+      <footer class="dialog-actions">
+        <button type="button" class="btn btn-quiet" data-close-dialog>Cancel</button>
+        <button type="submit" class="btn btn-primary" id="passwordSubmit">Update password</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+
+  <!-- runtime config first, then the page module (both plain ES modules) -->
+  <script src="js/config.js"></script>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

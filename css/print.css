@@ -1,0 +1,186 @@
+/* =============================================================================
+   Growtech Nurseries — print stylesheet
+   Prints the records only: every control, dialog, toast and the app chrome is
+   hidden, and the table is used at every screen width.
+   ========================================================================== */
+
+@page {
+  margin: 12mm;
+}
+
+@media print {
+  :root {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --text: #000000;
+    --text-muted: #333333;
+    --border: #999999;
+    --surface-2: #f2f2f2;
+  }
+
+  body {
+    background: #ffffff;
+    color: #000000;
+    padding: 0 !important;
+    font-size: 10pt;
+  }
+
+  /* hide every control / chrome element */
+  .app-header,
+  .action-bar,
+  .toolbar,
+  .chip-row,
+  .dialog,
+  .toast-region,
+  .config-banner,
+  .skip-link,
+  .stat-grid,
+  .card-header .btn,
+  .record-actions,
+  .row-actions,
+  .empty-state,
+  .import-summary,
+  [data-auth-gate],
+  [data-signout],
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only { display: block !important; }
+
+  .print-header {
+    margin-bottom: 6mm;
+    border-bottom: 1px solid #000000;
+    padding-bottom: 3mm;
+  }
+
+  .print-header h1 {
+    font-size: 14pt;
+    line-height: 1.15;
+    margin: 0 0 2mm;
+    white-space: nowrap;
+  }
+
+  .print-header p {
+    margin: 0;
+    font-size: 9pt;
+    color: #333333;
+  }
+
+  .page {
+    max-width: none;
+    padding: 0;
+  }
+
+  .card,
+  .table-wrap {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+    background: transparent;
+  }
+
+  /* always print the table, never the mobile cards */
+  .record-cards { display: none !important; }
+  .table-wrap {
+    display: block !important;
+    overflow: visible !important;
+  }
+
+  .records-table {
+    width: 100%;
+    min-width: 0;
+    font-size: 9pt;
+    border-collapse: collapse;
+  }
+
+  .records-table thead {
+    display: table-header-group; /* repeat headers on every page */
+  }
+
+  .records-table thead th {
+    position: static;
+    background: #f2f2f2 !important;
+    color: #000000;
+    border: 1px solid #999999;
+    padding: 2mm;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  .records-table tbody td {
+    border: 1px solid #999999;
+    padding: 2mm;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+  }
+
+  .records-table tbody tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .records-table tbody tr.is-overdue {
+    background: #f5f5f5 !important;
+  }
+
+  /* deterministic columns: the phone is printed under the customer name, the
+     Damaged column is always kept, and the action column never prints */
+  .records-table thead th:nth-child(2),
+  .records-table tbody td:nth-child(2) { display: none !important; }
+
+  .records-table thead th:nth-child(8),
+  .records-table tbody td:nth-child(8) { display: table-cell !important; }
+
+  .records-table .cell-sub { display: block !important; }
+
+  .records-table .cell-clip {
+    overflow: visible !important;
+    text-overflow: clip !important;
+    white-space: normal !important;
+    max-width: none !important;
+  }
+
+  /* Paper has no tooltips: long names wrap inside the cell instead of running
+     over the next column's border. */
+  .records-table tbody td { overflow-wrap: break-word; }
+
+  /* The column widths in styles.css are tuned for ten on-screen columns; with
+     the phone column hidden they leave the rest cramped, so paper shares the
+     width out by content instead. */
+  .records-table col,
+  .records-table thead th { width: auto !important; }
+
+  /* the status column carries up to three badges, so it gets a fixed share */
+  .records-table thead th:nth-child(9) { width: 14% !important; }
+
+  .records-table td.nowrap { white-space: nowrap; }
+
+  /* no sort arrows or action column on paper */
+  .sort-btn .icon { display: none !important; }
+  .records-table th:last-child,
+  .records-table td:last-child { display: none !important; }
+
+  .badge {
+    border: 1px solid #666666;
+    background: transparent !important;
+    color: #000000 !important;
+    padding: 0 3px;
+    font-size: 8pt;
+    /* keep the widest badge inside the last column's border */
+    max-width: 100%;
+  }
+
+  .record-badges { justify-content: flex-start; gap: 1mm; }
+
+  .tel-link {
+    color: #000000;
+    text-decoration: none;
+    min-height: 0;
+  }
+
+  .tel-link .icon { display: none; }
+
+  a { color: #000000; text-decoration: none; }
+}
